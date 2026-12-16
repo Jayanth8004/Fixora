@@ -1,0 +1,14 @@
+.git
+.aws
+.agents
+.codex
+config.php
+tests
+database/*
+!database/schema-shared-host.sql
+fixora-htdocs.zip
+README.md
+TESTING.md
+Dockerfile
+.dockerignore
+.gitignore
