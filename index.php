@@ -152,6 +152,8 @@ try {
     }
 } catch (PDOException $e) {
     if (isset($db) && $db->inTransaction()) $db->rollBack();
+    // Keep technical details in server logs only; never expose DB errors or credentials to visitors.
+    error_log('[Fixora database] SQLSTATE ' . $e->getCode() . ': ' . $e->getMessage());
     http_response_code(503);
     $error = 'The database operation could not be completed. Please try again or check the database setup.';
     if (isset($_GET['summary'])) {
