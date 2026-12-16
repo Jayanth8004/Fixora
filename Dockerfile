@@ -1,8 +1,9 @@
 FROM php:8.2-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && docker-php-ext-install pdo_mysql mbstring \
+    && apt-get install -y --no-install-recommends ca-certificates libonig-dev \
+    && docker-php-ext-install pdo_mysql \
+    && (php -m | grep -qi '^mbstring$' || docker-php-ext-install mbstring) \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
