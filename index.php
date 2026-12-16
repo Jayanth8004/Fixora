@@ -41,8 +41,11 @@ try {
             $host = $parts['host'];
             $port = (string)($parts['port'] ?? '3306');
             $database = ltrim($parts['path'] ?? '', '/') ?: 'defaultdb';
-            $user = rawurldecode($parts['user'] ?? '');
-            $pass = rawurldecode($parts['pass'] ?? '');
+            // Explicit Render credentials override an older password embedded in the URL.
+            $envUser = getenv('DB_USER');
+            $envPass = getenv('DB_PASS');
+            $user = $envUser !== false && $envUser !== '' ? $envUser : rawurldecode($parts['user'] ?? '');
+            $pass = $envPass !== false && $envPass !== '' ? $envPass : rawurldecode($parts['pass'] ?? '');
         } else {
             $host = $envHost;
             $port = getenv('DB_PORT') ?: '3306';
